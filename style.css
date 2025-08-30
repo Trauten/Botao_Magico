@@ -1,0 +1,67 @@
+/* Reset básico (pra tirar margens e espaçamentos padrões dos navegadores) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilo do body - fundo e centralização */
+body {
+    height: 100vh; /* altura da tela toda */
+    display: flex;
+    justify-content: center; /* centraliza na horizontal */
+    align-items: center;     /* centraliza na vertical */
+    /*background-color: #000; /* imagem de fundo */
+    background: linear-gradient(90deg, rgb(255, 15, 123) 0%, rgb(248, 156, 42) 100%);
+    font-family: Arial, sans-serif;
+}
+
+/* Caixa container (poderíamos usar direto o body, mas deixei separado) */
+#container {
+    text-align: center;
+}
+
+/* Estilo do botão */
+#colorButton {
+    padding: 30px 10px;        /* espaço interno */
+    font-size: 60px;           /* tamanho do texto */
+    border: none;              /* sem borda */
+    border-radius:8px 8px;        /* cantos arredondados */
+    cursor: pointer;           /* mãozinha ao passar o mouse */
+    background: linear-gradient(270deg, #ff00ff, #ff1493, #8a2be2, #ff00ff);/* azul inicial */
+    background-size: 400% 400%;
+    animation: neonMove 2s ease infinite;
+    color: white;              /* cor do texto */
+    transition: all 0.3s ease; /* animação suave ao mudar cor */
+    text-shadow: 0 0 5px white; /* brilho no texto */
+
+    /* Efeito Neon */
+    box-shadow: 0 0 30px rgb(253, 139, 253),    /* brilho pequeno */
+                0 0 35px rgb(247, 144, 247),   /* brilho médio */
+                0 0 40px rgb(243, 158, 232);   /* brilho maior */
+}
+
+/* Efeito quando o mouse passa por cima */
+#colorButton:hover {
+    opacity: 0.9; /* botão fica levemente mais escuro */
+    box-shadow: 0 0 240px rgb(233, 233, 88),
+                0 0 280px rgb(235, 232, 90),
+                0 0 300px rgb(255, 251, 0),
+                0 0 500px rgb(229, 255, 0);
+    background: linear-gradient(270deg, #290e3f, #403b8649, #1c062e, #240d36, #403b8649, #290e3f);
+    animation: NeonMoveHover 0.5s ease infinite;
+    background-size: 400% 400%;
+    transition: all 0.3s ease;
+}
+
+@keyframes neonMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes NeonMoveHover {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
