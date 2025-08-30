@@ -17,4 +17,5 @@ const botao_click = document.querySelector('#colorButton');
 botao_click.addEventListener("click", () => {
     console.log("Clicou no botão");
     document.body.style.background = gradienteAleatorio();
+    
 })
